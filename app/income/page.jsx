@@ -33,7 +33,7 @@ const Income = () => {
     const [loading, setLoading] = useState(null)
 
     async function getSummary() {
-        const res = await fetch(`https://go-tru-hub-api.onrender.com/summary`, {
+        const res = await fetch(`https://api.gotruhub.online/summary`, {
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             }
@@ -51,7 +51,7 @@ const Income = () => {
 
     
     async function getGraph(){
-        const res = await fetch(`https://go-tru-hub-api.onrender.com/graph`, {
+        const res = await fetch(`https://api.gotruhub.online/graph`, {
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             }

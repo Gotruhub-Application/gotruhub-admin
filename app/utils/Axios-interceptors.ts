@@ -1,7 +1,7 @@
 import axios from "axios";
 import Cookies from "js-cookie";
 
-const baseURL = "https://go-tru-hub-api.onrender.com",
+const baseURL = "https://api.gotruhub.online",   //https://go-tru-hub-api.onrender.com//
 // const baseURL = "https://test.yamltech.com",
   isServer = typeof window === "undefined";
 
