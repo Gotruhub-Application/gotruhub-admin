@@ -27,7 +27,7 @@ const LoginComponent = () => {
     async function handleAdminLogin(values: FieldValues) {
       
       setLoading(true)
-      const res = await fetch(`https://api.gotruhub.online/sign-in/admin`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/sign-in/admin`, {
         method: "POST",
         body: JSON.stringify(values),
         headers: { 

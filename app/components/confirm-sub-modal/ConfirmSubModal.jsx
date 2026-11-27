@@ -28,7 +28,7 @@ const ConfirmSubModal = ({id, setConfirmSubModal}) => {
                 quantity,
                 org:id
             }));
-            const res = await fetch(`https://api.gotruhub.online/contract-plan/add-to-cart`,{
+            const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/contract-plan/add-to-cart`,{
                 method:"POST",
                 headers:{
                     'Content-Type':'application/json',

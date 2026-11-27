@@ -55,7 +55,7 @@ const ManageUserInfo = () => {
         console.log("Fetching feature metric for id:", id);
         
         try {
-            const response = await fetch(`https://api.gotruhub.online/organizations/feature-matric/${id}`, {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/organizations/feature-matric/${id}`, {
                 method: "GET",
                 headers: {
                     Authorization: `Bearer ${Cookies.get("token")}`,
@@ -78,7 +78,7 @@ const ManageUserInfo = () => {
         console.log("Fetching feature metric for id:", id);
         
         try {
-            const response = await fetch(`https://api.gotruhub.online/organizations/users-summary/${id}`, {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/organizations/users-summary/${id}`, {
                 method: "GET",
                 headers: {
                     Authorization: `Bearer ${Cookies.get("token")}`,
@@ -95,7 +95,7 @@ const ManageUserInfo = () => {
     }
 
     async function getActivePlans() {
-        const res = await fetch(`https://api.gotruhub.online/organizations/active-plans/${id}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/organizations/active-plans/${id}`, {
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             }
@@ -106,7 +106,7 @@ const ManageUserInfo = () => {
     }
 
     // async function getActivePlans() {
-    //     const res = await fetch(`https://api.gotruhub.online/organizations/users-summary/${id}`, {
+    //     const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/organizations/users-summary/${id}`, {
     //         headers: {
     //             Authorization: `Bearer ${Cookies.get("token")}`,
     //         }
@@ -128,7 +128,7 @@ const ManageUserInfo = () => {
     // }
 
     async function getSubs() {
-        const res = await fetch(`https://api.gotruhub.online/subscriptions`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/subscriptions`, {
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             }

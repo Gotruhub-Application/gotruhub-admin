@@ -1,8 +1,7 @@
 import axios from "axios";
 import Cookies from "js-cookie";
 
-const baseURL = "https://api.gotruhub.online",   //https://go-tru-hub-api.onrender.com//
-// const baseURL = "https://test.yamltech.com",
+const baseURL = process.env.NEXT_PUBLIC_BASE_URL,
   isServer = typeof window === "undefined";
 
 const api = axios.create({

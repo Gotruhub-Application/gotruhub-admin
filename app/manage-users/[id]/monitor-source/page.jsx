@@ -18,7 +18,7 @@ const MonitorSource = () => {
     const [contractData, setContractData] = useState()
 
     async function getAll(){
-        const res = await fetch('https://api.gotruhub.online/monitor-source/all/'+id,{
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/monitor-source/all/${id}`,{
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             },
@@ -30,7 +30,7 @@ const MonitorSource = () => {
     }
     
     async function getUnpaid(){
-        const res = await fetch('https://api.gotruhub.online/monitor-source/all/unpaid/'+id,{
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/monitor-source/all/unpaid/${id}`,{
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             },
@@ -44,7 +44,7 @@ const MonitorSource = () => {
     async function waveContract(itemId){
         console.log(itemId);
         
-        const res = await fetch(`https://api.gotruhub.online/monitor-source/${itemId}`,{
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/monitor-source/${itemId}`,{
             method:"PUT",
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,

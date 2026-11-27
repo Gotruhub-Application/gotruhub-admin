@@ -19,7 +19,7 @@ const Contract = () => {
     
     async function getAllContractPlans(){
         try {
-            const response = await fetch(`https://api.gotruhub.online/contract-plan/single/${id}`,
+            const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/contract-plan/single/${id}`,
             {
                 method: "GET",
                 headers: {
@@ -43,7 +43,7 @@ const Contract = () => {
     },[])
 
     async function getSubs(){
-        const res = await fetch(`https://api.gotruhub.online/subscriptions`,{
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/subscriptions`,{
             headers: {
                 Authorization: `Bearer ${Cookies.get("token")}`,
             }

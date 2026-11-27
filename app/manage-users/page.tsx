@@ -35,7 +35,7 @@ const ManageUsersComponents = () => {
     try {
       setLoading(true);
       const res = await fetch(
-        `https://api.gotruhub.online/organizations?bizType=${bizType}&filter=${year}&activeStatus=${status}`,
+        `${process.env.NEXT_PUBLIC_BASE_URL}/organizations?bizType=${bizType}&filter=${year}&activeStatus=${status}`,
         {
           method: "GET",
           headers: {
@@ -66,7 +66,7 @@ const ManageUsersComponents = () => {
   async function deactivateAcctFn(id: string) {
     setLoading(true);
     const res = await fetch(
-      `https://api.gotruhub.online/organizations/deactivate-acccount/${id}?status=false`,
+      `${process.env.NEXT_PUBLIC_BASE_URL}/organizations/deactivate-acccount/${id}?status=false`,
       {
         method: "PUT",
         headers: {
@@ -89,7 +89,7 @@ const ManageUsersComponents = () => {
   async function deleteAcctFn(id: string) {
     setLoading(true);
     const res = await fetch(
-      `https://api.gotruhub.onlinerender.com/organizations/${id}`,
+      `${process.env.NEXT_PUBLIC_BASE_URL}/organizations/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -113,7 +113,7 @@ const ManageUsersComponents = () => {
   async function activateAcctFn(id: string) {
     setLoading(true);
     const res = await fetch(
-      `https://api.gotruhub.online/organizations/deactivate-acccount/${id}?status=true`,
+      `${process.env.NEXT_PUBLIC_BASE_URL}/organizations/deactivate-acccount/${id}?status=true`,
       {
         method: "PUT",
         headers: {

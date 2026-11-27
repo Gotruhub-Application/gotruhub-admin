@@ -43,7 +43,7 @@ const SettingsComponents = () => {
         setLoading(true);
         
         try {
-            const res = await fetch(`https://api.gotruhub.online/admin/dashboard/change-password`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/admin/dashboard/change-password`, {
                 method: "POST",
                 body: JSON.stringify({ oldPassword: values.oldPassword, newPassword: values.newPassword }),
                 headers: {
@@ -82,7 +82,7 @@ const SettingsComponents = () => {
         }
         
         try {
-            const res = await fetch('https://api.gotruhub.online/announcements',{
+            const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/announcements`,{
                 method: 'POST',
                 body: JSON.stringify({
                     title,

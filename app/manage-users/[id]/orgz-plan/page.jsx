@@ -28,7 +28,7 @@ const OrgzPlan = () => {
   },[])
 
   async function getMyPlans(){
-    const res = await fetch(`https://api.gotruhub.online/contract-plan/pending/${id}`,{
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/contract-plan/pending/${id}`,{
         headers:{
             'Content-Type':'application/json',
             Authorization: `Bearer ${Cookies.get("token")}`,
@@ -40,7 +40,7 @@ const OrgzPlan = () => {
   }
 
   async function payNow(){
-    const res = await fetch(`https://api.gotruhub.online/contract-plan/pay/${id}`,{
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/contract-plan/pay/${id}`,{
         headers:{
             'Content-Type':'application/json',
             Authorization: `Bearer ${Cookies.get("token")}`,
